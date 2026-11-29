@@ -100,10 +100,10 @@ test("an expired team account accepts a manual display plan and can return to au
   const account = { id: "manual-plan", name: "Team account", auth_mode: "chat_g_p_t",
     is_active: false, plan_type: "team", credentials_invalid: true };
 
-  for (const [current, next] of [[null, plan], [plan, null]]) {
+  for (const [actual, current, next] of [["team", null, plan], ["team", plan, null], [plan, plan, null]]) {
     const changes = [];
     await withCard({
-      account: { ...account, display_plan_override: current },
+      account: { ...account, plan_type: actual, display_plan_override: current },
       onChangeDisplayPlan: async value => { changes.push(value); },
     }, async container => {
       assert.match(container.textContent, /登录已失效/);
@@ -113,12 +113,15 @@ test("an expired team account accepts a manual display plan and can return to au
       assert.doesNotMatch(titleRow.textContent, /登录已失效|团队按量付费/);
       assert.match(detailsRow.textContent, /登录已失效/);
       if (current) {
-        const label = [...detailsRow.querySelectorAll("span")].find(span => span.textContent === "团队按量付费（手动）");
-        assert.ok(label?.classList.contains("whitespace-nowrap"));
+        const labels = [...detailsRow.querySelectorAll("span")].filter(span => span.textContent === "团队按量付费（手动）");
+        assert.equal(labels.length, 1);
+        assert.ok(labels[0].classList.contains("whitespace-nowrap"));
       }
       await act(async () => button.click());
       const select = container.querySelector("select");
       assert.equal(select.value, current ?? "");
+      assert.deepEqual(Array.from(select.options).slice(1).map(option => option.textContent),
+        ["Free", "Plus", "Pro", "Team", "Team Codex", "Business", "Enterprise", "Edu"]);
       select.value = next ?? "";
       await act(async () => select.dispatchEvent(new window.Event("change", { bubbles: true })));
       assert.deepEqual(changes, [next]);

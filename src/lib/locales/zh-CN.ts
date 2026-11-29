@@ -1,6 +1,7 @@
 export default {
   "No cached quota available": "暂无有效额度缓存",
   "Team pay-as-you-go": "团队按量付费",
+  "Team pay-as-you-go (manual)": "团队按量付费（手动）",
   "WebDAV Sync": "WebDAV 同步",
   "WebDAV sync is available in the desktop app.": "请在桌面应用中使用 WebDAV 同步。",
   "Login expired": "登录已失效",
@@ -148,7 +149,6 @@ export default {
   "Change display plan": "更改显示套餐",
   "Display plan": "显示套餐",
   "Detect plan automatically": "自动识别",
-  "Manual plan label": "{plan}（手动）",
   "Could not save display plan": "保存显示套餐失败，请重试。",
   "Clipboard unavailable. Please copy manually.": "无法使用剪贴板，请手动复制。",
   "Import Missing Accounts": "导入缺失账号",

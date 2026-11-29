@@ -15,7 +15,7 @@ const DISPLAY_PLANS = [
   ["plus", "Plus"],
   ["pro", "Pro"],
   ["team", "Team"],
-  [USAGE_BASED_PLAN, "Team pay-as-you-go"],
+  [USAGE_BASED_PLAN, "Team Codex"],
   ["business", "Business"],
   ["enterprise", "Enterprise"],
   ["edu", "Edu"],
@@ -248,7 +248,10 @@ export function AccountCard({
   const planKey = account.auth_mode === "api_key" ? "api_key" : normalizeAccountPlan(getDisplayPlan(account));
   const planDisplay = planKey === "api_key" ? "API Key"
     : planKey === "unknown" ? t("Unknown") : planKey;
-  const manualPlanLabel = DISPLAY_PLANS.find(([value]) => value === manualPlan)?.[1];
+  const manualPlanName = DISPLAY_PLANS.find(([value]) => value === manualPlan)?.[1];
+  const manualPayAsYouGo = manualPlan === USAGE_BASED_PLAN;
+  const manualPlanLabel = manualPayAsYouGo ? t("Team pay-as-you-go (manual)")
+    : manualPlanName ? `${manualPlanName} (manual)` : null;
   const planColorClass = planColors[planKey] || planColors.free;
   const editablePlan = !!onChangeDisplayPlan && account.auth_mode === "chat_g_p_t" && account.credentials_invalid && !readOnly;
   const showSubscriptionStatus =
@@ -394,10 +397,10 @@ export function AccountCard({
               <span className="rounded-md bg-red-100 px-1.5 py-0.5 text-xs font-medium text-red-700 dark:bg-red-900/40 dark:text-red-300">{t("Login expired")}</span>
             )}
             {payAsYouGo && (
-              <span className="rounded-md bg-amber-100 px-1.5 py-0.5 text-xs font-medium text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">{t("Team pay-as-you-go")}</span>
+              <span className="shrink-0 whitespace-nowrap rounded-md bg-amber-100 px-1.5 py-0.5 text-xs font-medium text-amber-800 dark:bg-amber-900/40 dark:text-amber-300">{t(manualPayAsYouGo ? "Team pay-as-you-go (manual)" : "Team pay-as-you-go")}</span>
             )}
-            {manualPlanLabel && (!payAsYouGo || manualPlan !== USAGE_BASED_PLAN) && (
-              <span className="shrink-0 whitespace-nowrap rounded-md bg-blue-50 px-1.5 py-0.5 text-xs font-medium text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">{t("Manual plan label").replace("{plan}", t(manualPlanLabel))}</span>
+            {manualPlanLabel && (!payAsYouGo || !manualPayAsYouGo) && (
+              <span className="shrink-0 whitespace-nowrap rounded-md bg-blue-50 px-1.5 py-0.5 text-xs font-medium text-blue-700 dark:bg-blue-900/40 dark:text-blue-300">{manualPlanLabel}</span>
             )}
           </div>
         )}
@@ -416,7 +419,7 @@ export function AccountCard({
               onChange={event => void saveDisplayPlan(event.target.value || null)}
               className="rounded-md border border-gray-300 bg-white px-2 py-1 dark:border-gray-600 dark:bg-gray-900">
               <option value="">{t("Detect plan automatically")}</option>
-              {DISPLAY_PLANS.map(([value, label]) => <option key={value} value={value}>{t(label)}</option>)}
+              {DISPLAY_PLANS.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
             </select>
           </label>
           {planSaveFailed && <p role="alert" className="mt-2 text-xs text-red-600 dark:text-red-400">{t("Could not save display plan")}</p>}

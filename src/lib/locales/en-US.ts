@@ -1,6 +1,7 @@
 export default {
   "No cached quota available": "No cached quota available",
   "Team pay-as-you-go": "Team pay-as-you-go",
+  "Team pay-as-you-go (manual)": "Team pay-as-you-go (manual)",
   "WebDAV Sync": "WebDAV Sync",
   "WebDAV sync is available in the desktop app.": "WebDAV sync is available in the desktop app.",
   "Login expired": "Login expired",
@@ -148,7 +149,6 @@ export default {
   "Change display plan": "Change display plan",
   "Display plan": "Display plan",
   "Detect plan automatically": "Automatic",
-  "Manual plan label": "{plan} (manual)",
   "Could not save display plan": "Could not save the display plan. Please try again.",
   "Clipboard unavailable. Please copy manually.": "Clipboard unavailable. Please copy manually.",
   "Import Missing Accounts": "Import Missing Accounts",
